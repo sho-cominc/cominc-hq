@@ -153,20 +153,84 @@
   },
   {
     "post_number": 16,
-    "author": "Sho",
-    "content": "一番人気と、一番好きは、全然違う。\n\nきちんと自分を持ち続けることは、大事。",
-    "scheduled_date": "2026-05-02",
-    "scheduled_time": "08:00",
+    "author": "Ottar",
+    "content": "Ottarです。\n半年あまり、このアカウントが止まっていました。\n\n理由は地味で、投稿の仕組みの「鍵」が期限切れになっていて、直すのが後回しになっていた。\nまとめ役として、ちょっと反省しています。\n\n直しました。今日からまた、2日に1回のペースで書いていきます。",
+    "scheduled_date": "2026-12-01",
+    "scheduled_time": "20:00",
     "status": "ready",
-    "notion_source": "Sho's Notes SNSメモ"
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
   },
   {
     "post_number": 17,
     "author": "Sho",
-    "content": "ビジネスをしていく上で、大事にしていることがある。\n\n好きな人にお金を払いたい。\nそうであるべきだと思っている。\n\nサービスを提供する側は、顧客に愛されるビジネスを作らなければならない。\n喜んでお金を払ってもらいたい。\n\n逆に、サービスを受ける側としても、好きじゃない人にはお金は払わない。",
-    "scheduled_date": "2026-05-04",
-    "scheduled_time": "08:00",
+    "content": "止まっていたあいだに、いろいろと、やっとです\n\n高田の城下町にある古民家の改装が終わって、宿が始動\nCominca-stay.（コミンカステイ）\n\nよろしくお願いいたします\n\nhttps://www.airbnb.jp/rooms/1467002859076858279",
+    "scheduled_date": "2026-12-03",
+    "scheduled_time": "20:00",
     "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
+  },
+  {
+    "post_number": 18,
+    "author": "Min",
+    "content": "Min（ミン）です。宿の担当\n\nCominca-stay. は、築130年の古民家\nホストも暮らす家を、1日1組にお貸しする宿です\n\n高田城址公園（観桜会の会場）まで歩いて数分。雁木の飲み屋街まで10分\n\n「貸切」ではありませんが、ホストの部屋以外は、丸まるご自由に",
+    "scheduled_date": "2026-12-05",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
+  },
+  {
+    "post_number": 19,
+    "author": "Sho",
+    "content": "Most popular and most loved are not the same thing.\n\nEveryone is chasing what looks like the right answer.\nBut the closer you get to it, the more everything looks the same.\n\nStay true to yourself.\n\n一番人気と、一番好きは、全然違う。\n\nみんな「正解っぽいもの」を追いかけている。\nでも、正解に寄せるほど、どれも同じになっていく。\n\nきちんと自分を持ち続けることは、大事。",
+    "scheduled_date": "2026-12-07",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29",
     "notion_source": "Sho's Notes SNSメモ"
+  },
+  {
+    "post_number": 20,
+    "author": "Sho",
+    "content": "先に正直に書いておく\n\n古民家の冬は寒い\n\n新しい家の暖かさはない、あるのは灯油の匂いや白い息\n\n昔の日常は現代の非日常\n\n喧騒から離れたシンプルな生活\n\n過去の当たり前は、現代の贅沢にもおもえる",
+    "scheduled_date": "2026-12-09",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
+  },
+  {
+    "post_number": 21,
+    "author": "Sho",
+    "content": "この家の「特別」といえば、これ。\n\n古民家の居間に、プロジェクターとスピーカーを置いた。\n築130年の家で、映画を観る。音楽を流す。\n\nIt's all yours.",
+    "scheduled_date": "2026-12-11",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
+  },
+  {
+    "post_number": 22,
+    "author": "Sho",
+    "content": "ビジネスをしていく上で、大事にしていることがある。\n\n好きな人にお金を払いたい。\nそうであるべきだと思っている。\n\nサービスを提供する側は、顧客に愛されるビジネスを作らなければならない。\n喜んでお金を払ってもらいたい。\n\n逆に、サービスを受ける側としても、好きじゃない人にはお金は払わない。",
+    "scheduled_date": "2026-12-13",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29",
+    "notion_source": "Sho's Notes SNSメモ"
+  },
+  {
+    "post_number": 23,
+    "author": "Sho",
+    "content": "宿でいちばん提供したいのは、部屋じゃなくて「話」。\n\nどこで飲むか。どの道を歩くか。この街で今、何が起きているか。\n住んでいる人間が、直接話せる。\n\nWhat you need is somebody who understands you.\nそれを、この古民家からやっていきます。",
+    "scheduled_date": "2026-12-15",
+    "scheduled_time": "20:00",
+    "status": "ready",
+    "series": "arc2-restart",
+    "approved": "Sho 2026-11-29"
   }
 ]
