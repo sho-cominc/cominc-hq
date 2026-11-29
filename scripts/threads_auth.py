@@ -18,8 +18,11 @@ import ssl
 import subprocess
 import sys
 import threading
+import urllib.error
 import urllib.parse
+import urllib.request
 import webbrowser
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -82,38 +85,49 @@ def save_env(path: Path, updates: dict):
 
 
 # ---------------------------------------------------------------------------
-# HTTP(S) helpers — requests or urllib fallback
+# HTTP(S) helpers (stdlib only). Params are form/query encoded as UTF-8, so
+# Japanese text survives. Errors never include the request URL, which can
+# carry the access token.
 # ---------------------------------------------------------------------------
 
-try:
-    import requests as _requests
+TOKEN_EXPIRED_CODE = 190  # OAuthException: token invalid or expired
 
-    def http_post(url, params):
-        resp = _requests.post(url, data=params, timeout=30)
-        resp.raise_for_status()
-        return resp.json()
 
-    def http_get(url, params):
-        resp = _requests.get(url, params=params, timeout=30)
-        resp.raise_for_status()
-        return resp.json()
+class ThreadsAPIError(RuntimeError):
+    """An error response from graph.threads.net, with Meta's error code."""
 
-except ImportError:
-    import urllib.request
+    def __init__(self, status, code, message):
+        self.status = status
+        self.code = code
+        super().__init__(f"HTTP {status}, code {code}: {message}")
 
-    def _fetch(req):
+
+def _fetch(req):
+    try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode())
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read().decode("utf-8")).get("error", {})
+        except (ValueError, AttributeError):
+            err = {}
+        raise ThreadsAPIError(e.code, err.get("code"), err.get("message", e.reason)) from None
 
-    def http_post(url, params):
-        data = urllib.parse.urlencode(params).encode()
-        req = urllib.request.Request(url, data=data, method="POST")
-        return _fetch(req)
 
-    def http_get(url, params):
-        qs = urllib.parse.urlencode(params)
-        req = urllib.request.Request(f"{url}?{qs}", method="GET")
-        return _fetch(req)
+def http_post(url, params):
+    data = urllib.parse.urlencode(params).encode("utf-8")
+    return _fetch(urllib.request.Request(url, data=data, method="POST"))
+
+
+def http_get(url, params):
+    qs = urllib.parse.urlencode(params)
+    return _fetch(urllib.request.Request(f"{url}?{qs}", method="GET"))
+
+
+def expires_at_from(expires_in) -> str:
+    """Turn an `expires_in` (seconds) into the ISO timestamp stored in .env."""
+    expires = datetime.now(timezone.utc) + timedelta(seconds=int(expires_in))
+    return expires.replace(microsecond=0).isoformat()
 
 
 # ---------------------------------------------------------------------------
@@ -223,7 +237,7 @@ def exchange_for_long_token(app_secret, short_token):
     expires_in = data.get("expires_in", 5184000)
     days = expires_in // 86400
     print(f"    Long-lived token obtained (expires in {days} days).")
-    return data["access_token"]
+    return data["access_token"], expires_at_from(expires_in)
 
 
 # ---------------------------------------------------------------------------
@@ -313,7 +327,7 @@ def main():
     # 6. Exchange for tokens
     try:
         short_token, user_id = exchange_code_for_short_token(app_id, app_secret, code)
-        long_token = exchange_for_long_token(app_secret, short_token)
+        long_token, expires_at = exchange_for_long_token(app_secret, short_token)
     except Exception as e:
         print(f"\nERROR during token exchange: {e}")
         sys.exit(1)
@@ -329,7 +343,7 @@ def main():
 
     # 8. Save to .env
     print("[4/4] Saving tokens to .env...")
-    updates = {"THREADS_ACCESS_TOKEN": long_token}
+    updates = {"THREADS_ACCESS_TOKEN": long_token, "THREADS_TOKEN_EXPIRES_AT": expires_at}
     if user_id:
         updates["THREADS_USER_ID"] = str(user_id)
     save_env(ENV_PATH, updates)
@@ -349,8 +363,9 @@ def main():
     print(f"\n  THREADS_ACCESS_TOKEN saved to {ENV_PATH}")
     if user_id:
         print(f"  THREADS_USER_ID:     {user_id}")
-    print(f"\n  Token is valid for ~60 days.")
-    print("  Run this script again before it expires to refresh.")
+    print(f"  THREADS_TOKEN_EXPIRES_AT: {expires_at}")
+    print("\n  scripts/threads_autopost.py refreshes the token automatically")
+    print("  when fewer than 30 days remain.")
     print()
 
 
