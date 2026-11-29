@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 dist/
 *.egg-info/
+
+# Throwaway self-signed cert made by scripts/threads_auth.py
+scripts/.certs/
