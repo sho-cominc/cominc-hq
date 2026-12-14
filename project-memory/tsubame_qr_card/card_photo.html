@@ -15,14 +15,14 @@ body{font-family:"Noto Sans JP","IPAPGothic",sans-serif;color:#1f3a2e}
 .lead-ja{font-family:"Noto Serif JP",serif;font-size:10pt;margin-top:2mm}
 .hero-foot{position:absolute;left:7mm;bottom:6mm;color:#fff;font-weight:700;font-size:9pt;letter-spacing:.05em;text-shadow:0 .4mm 1.5mm rgba(0,0,0,.5)}
 .hero-foot span{display:block;font-weight:400;font-size:7pt;letter-spacing:0}
-.side{font-family:"Noto Serif JP",Georgia,serif;position:absolute;left:78mm;top:0;width:70mm;height:100mm;padding:6mm 7mm 5mm 7mm;display:flex;flex-direction:column;align-items:center}
-.sub{font-size:7pt;line-height:1.45;color:#3b5a4b;text-align:center}
-.qr{background:#fff;padding:2.2mm;border-radius:2mm;width:33mm;height:33mm;margin-top:2.5mm;box-shadow:0 .5mm 2mm rgba(0,0,0,.08)}
+.side{font-family:"Noto Serif JP",Georgia,serif;position:absolute;left:78mm;top:0;width:70mm;height:100mm;padding:9mm 8mm 8mm 8mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;letter-spacing:.01em}
+.sub{font-size:6.8pt;line-height:1.75;color:#3b5a4b;text-align:center}
+.qr{background:#fff;padding:2.2mm;border-radius:2mm;width:31mm;height:31mm;box-shadow:0 .5mm 2mm rgba(0,0,0,.06)}
 .qr svg{width:100%;height:100%}
-.scan{font-weight:700;font-size:8.5pt;margin-top:1.8mm}
-.scan-ja{font-size:7pt}
-.perk{margin-top:3mm;font-size:6.3pt;line-height:1.45;background:#fff;border-left:1.6mm solid #d9822b;padding:1.5mm 2mm;width:100%}
-.fine{margin-top:1.5mm;font-size:5pt;color:#3b5a4b;line-height:1.35;width:100%}
+.scan{font-weight:700;font-size:8pt;text-align:center;line-height:1.6}
+.scan-ja{font-size:6.8pt;font-weight:400}
+.perk{font-size:6.3pt;line-height:1.7;border-left:.8mm solid #d9822b;padding:.5mm 0 .5mm 3mm;width:100%;color:#3b5a4b}
+.back .fine{font-size:5.5pt;color:#6b7a70;line-height:1.5;margin-top:2.5mm;margin-bottom:2mm}
 /* back */
 .back{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:52mm 1fr;}
 .back .ph{position:relative}
@@ -47,13 +47,11 @@ body{font-family:"Noto Sans JP","IPAPGothic",sans-serif;color:#1f3a2e}
     <div class="hero-foot">TSUBAME HIGHLAND LODGE<span>燕ハイランドロッジ · Tsubame Onsen, Myoko</span></div>
   </div>
   <div class="side">
-    <div class="sub"><b style="font-size:8pt;color:#1f3a2e">Cool mountain air at 1,100 m.</b><br>Hot springs, Mt. Myoko and pellet-oven pizza.<br><b style="font-size:8pt;color:#1f3a2e">標高1,100m、夏も涼しい山の上。</b><br>温泉と妙高山、ペレット窯ピザ。</div>
+    <div class="sub"><b style="font-size:8pt;color:#1f3a2e">Cool mountain air at 1,100 m.</b><br>Hot springs, Mt. Myoko<br>and pellet-oven pizza.<br><b style="font-size:8pt;color:#1f3a2e">標高1,100m、夏も涼しい山の上。</b><br>温泉と妙高山、ペレット窯ピザ。</div>
     <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="290" height="290" viewBox="0 0 290 290" class="segno"><path transform="scale(10)" class="qrline" stroke="#1f3a2e" d="M0 0.5h7m4 0h1m1 0h2m2 0h4m1 0h7m-29 1h1m5 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h1m2 0h2m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m2 0h1m3 0h2m-21 1h1m1 0h5m3 0h2m1 0h1m2 0h4m2 0h5m-27 1h4m5 0h2m3 0h1m2 0h3m1 0h2m1 0h1m3 0h1m-29 1h1m1 0h2m1 0h2m4 0h1m1 0h3m1 0h1m2 0h1m1 0h3m-24 1h1m1 0h1m1 0h1m3 0h1m6 0h1m3 0h4m1 0h1m1 0h1m-23 1h4m1 0h4m1 0h5m5 0h2m-27 1h1m1 0h1m1 0h2m1 0h6m1 0h1m4 0h6m3 0h1m-29 1h3m3 0h2m3 0h1m1 0h3m1 0h2m2 0h2m2 0h2m-25 1h4m5 0h2m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m-27 1h1m3 0h2m1 0h1m1 0h1m4 0h4m1 0h1m2 0h1m1 0h2m-27 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m6 0h6m1 0h1m1 0h1m-29 1h1m1 0h2m1 0h3m3 0h2m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m-27 1h1m6 0h3m1 0h2m2 0h2m1 0h3m1 0h2m3 0h1m-28 1h1m2 0h7m5 0h10m1 0h3m-21 1h1m1 0h1m2 0h1m6 0h1m3 0h5m-29 1h7m2 0h2m2 0h8m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h5m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m6 0h1m4 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m3 0h6m2 0h6m-28 1h1m5 0h1m2 0h3m1 0h1m4 0h1m1 0h1m4 0h1m1 0h1m-28 1h7m1 0h1m1 0h1m3 0h6m1 0h1m1 0h2m1 0h1"/></svg>
 </div>
-    <div class="scan">Scan to register · 1 min</div>
-    <div class="scan-ja">読み取って登録（1分）</div>
-    <div class="perk"><b>Register with your email:</b> 10% off a direct booking + a free drink for lodge guests in 2027. Share with friends, they get it too.<br><b>メール登録で</b>直接予約10%オフ＋ご宿泊の方に1杯サービス。お友達にも同じ特典。</div>
-    <div class="fine">Valid if the 2027 green season goes ahead. No alcohol for under-20s or drivers. / 2027年グリーンシーズンに営業する場合に有効。20歳未満の方・運転される方にはアルコールをお出しできません。</div>
+    <div class="scan">Scan to register · 1 min<br><span class="scan-ja">読み取って登録（1分）</span></div>
+    <div class="perk"><b style="color:#1f3a2e">Register with your email</b><br>10% off direct bookings + a free drink<br>for lodge guests. Friends get it too.<br><b style="color:#1f3a2e">メール登録で</b><br>直接予約10%オフ＋ご宿泊の方に1杯。<br>お友達も同じ特典。</div>
   </div>
 </section>
 <section class="card back">
@@ -64,6 +62,7 @@ body{font-family:"Noto Sans JP","IPAPGothic",sans-serif;color:#1f3a2e}
     <div>
       <h2>Tsubame Highland Lodge<small>燕ハイランドロッジ</small></h2>
       <p>A small hot-spring lodge at the end of Tsubame Onsen, near the Mt. Myoko trailhead. Plans for the 2027 green season are not final yet; we will email registered guests when details are confirmed.<br>燕温泉のいちばん奥、妙高山の登山口近くにある小さな温泉宿です。2027年の営業内容は予定です。決まり次第、登録された方にメールでご案内します。</p>
+      <p class="fine">Valid if the 2027 green season goes ahead. No alcohol for under-20s or drivers. / 2027年グリーンシーズンに営業する場合に有効。20歳未満の方・運転される方にはアルコールをお出しできません。</p>
     </div>
     <div class="row"><span>〒949-2235 新潟県妙高市大字関山 妙高山国有林内 · Myoko-san Kokuyurin-nai, Sekiyama, Myoko, Niigata</span><span>sho@cominc.co</span></div>
   </div>
